@@ -29,7 +29,9 @@ Paystack dashboard. A starter file is available at `.env.example`. The browser
 key must be a public/test key; never put a Paystack secret key in frontend code.
 Local Vite development uses a clearly labeled, in-memory demo payment instead:
 it does not call Paystack or write payment data to Firebase. Production builds
-use the real Paystack flow and require deployed Firebase Functions.
+can enable the same demo with `VITE_PAYMENT_DEMO_MODE=true`. Demo payments stay
+in browser memory only; set the flag to `false` and deploy Firebase Functions
+to use real Paystack payments.
 
 Configure Firebase Authentication (Email/Password and Google), Firestore, and
 deploy the Firestore security rules for the Firebase project configured in
@@ -57,4 +59,5 @@ Firebase deployment configuration in `firebase.json`. Deploy the frontend to
 Vercel (or another static host) and deploy Firestore rules and Firebase
 Functions using the Firebase CLI. Keep payment-provider secrets in Firebase
 Secret Manager; do not commit local environment files or production secrets.
+
 # Chama

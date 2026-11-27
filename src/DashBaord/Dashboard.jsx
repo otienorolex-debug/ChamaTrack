@@ -40,9 +40,10 @@ import { getContributionTotals } from "./dashboardMetrics";
 
 const functions = getFunctions(undefined, "us-central1");
 const EMPTY_LIST = [];
-const localDemoMode = import.meta.env.DEV;
+const demoPaymentMode =
+  import.meta.env.DEV || import.meta.env.VITE_PAYMENT_DEMO_MODE === "true";
 const paystackTestMode =
-  !localDemoMode &&
+  !demoPaymentMode &&
   import.meta.env.VITE_PAYSTACK_PUBLIC_KEY?.startsWith("pk_test_");
 
 export default function Dashboard({ darkMode, onToggleTheme }) {
@@ -87,7 +88,7 @@ export default function Dashboard({ darkMode, onToggleTheme }) {
       ? paymentsState.payments
       : EMPTY_LIST;
   const payments = useMemo(() => {
-    if (!localDemoMode) return firestorePayments;
+    if (!demoPaymentMode) return firestorePayments;
     return [
       ...firestorePayments,
       ...demoPayments.filter(
@@ -333,7 +334,7 @@ export default function Dashboard({ darkMode, onToggleTheme }) {
 
   const markCyclePaidOut = async () => {
     if (!readyToPayout || payoutLoading) return;
-    if (localDemoMode) {
+    if (demoPaymentMode) {
       setNotice({
         type: "info",
         text: "Payout processing is disabled in local demo mode.",
@@ -430,7 +431,7 @@ export default function Dashboard({ darkMode, onToggleTheme }) {
               alignItems="center"
               spacing={{ xs: 0.5, sm: 1.5 }}
             >
-              {localDemoMode ? (
+              {demoPaymentMode ? (
                 <Typography
                   variant="body2"
                   sx={{
@@ -514,7 +515,7 @@ export default function Dashboard({ darkMode, onToggleTheme }) {
                 recipient={recipient}
                 ready={readyToPayout}
                 loading={payoutLoading}
-                demoMode={localDemoMode}
+                demoMode={demoPaymentMode}
                 onPayOut={markCyclePaidOut}
               />
               {payingMember ? (
@@ -526,7 +527,7 @@ export default function Dashboard({ darkMode, onToggleTheme }) {
                   members={members}
                   selectedMemberId={payingMember.id}
                   onSelectedMemberChange={setPayingMemberId}
-                  demoMode={localDemoMode}
+                  demoMode={demoPaymentMode}
                   onDemoPayment={recordDemoPayment}
                   cycle={cycle}
                   amount={Math.max(
@@ -559,7 +560,7 @@ export default function Dashboard({ darkMode, onToggleTheme }) {
                   memberName={members[0]?.name}
                   memberEmail={normalizedEmail}
                   members={EMPTY_LIST}
-                  demoMode={localDemoMode}
+                  demoMode={demoPaymentMode}
                   onDemoPayment={recordDemoPayment}
                   cycle={cycle}
                   amount={Math.max(0, contributionAmount - myPaid)}

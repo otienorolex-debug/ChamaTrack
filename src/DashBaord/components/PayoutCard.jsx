@@ -34,7 +34,7 @@ export default function PayoutCard({
           </Typography>
           {demoMode && (
             <Typography color="text.secondary" variant="caption">
-              Payout processing is disabled in local demo mode.
+              Payout processing is disabled in demo mode.
             </Typography>
           )}
         </Stack>
