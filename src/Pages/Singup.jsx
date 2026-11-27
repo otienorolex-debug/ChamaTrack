@@ -43,8 +43,8 @@ export default function Signup() {
     try {
       await loginWithGoogle();
       navigate("/dashboard");
-    } catch {
-      setError("Google sign-up failed or was cancelled.");
+    } catch (err) {
+      setError(err?.message || "Google sign-up failed. Please try again.");
     }
   };
 

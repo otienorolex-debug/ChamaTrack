@@ -42,8 +42,8 @@ export default function Login() {
     try {
       await loginWithGoogle();
       navigate("/dashboard");
-    } catch {
-      setError("Google sign-in failed or was cancelled.");
+    } catch (err) {
+      setError(err?.message || "Google sign-in failed. Please try again.");
     }
   };
 
